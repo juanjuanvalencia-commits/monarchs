@@ -327,7 +327,7 @@ function paint(){river.querySelectorAll('[data-i]').forEach(b=>{const i=+b.datas
 /* panel */
 const panel=document.getElementById('panel');
 function show(i,open){
- st.sel=i;const m=M[i];document.getElementById('p-p').textContent=RP[i]||'';
+ st.sel=i;const m=M[i];document.getElementById('p-p').textContent=RP[i]||'';if(typeof panel!='undefined')panel.scrollTop=0;
  document.getElementById('p-n').textContent=m.n;
  document.getElementById('p-m').innerHTML=(m.hc?`<i class="sw" style="background:${H[m.s[0][2]][1]}"></i>Casa de ${H[m.s[0][2]][0]}, luego <i class="sw" style="background:${H[m.h][1]}"></i>${H[m.h][0]} desde el ${fd(m.s[1][0])}<br>`:`<i class="sw" style="background:${H[m.h][1]}"></i>Casa de ${H[m.h][0]}${m.k?' · disputado':m.co?' · correy':''}<br>`)+spans(m).map(([a,b])=>fd(a)+' al '+(b?fd(b):'hoy')).join(';<br>')+`<br><b>${fmt(days(m))}</b> en el trono`;
  document.getElementById('p-r').textContent=m.rn;
