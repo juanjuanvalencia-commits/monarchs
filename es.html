@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>/*lang*/{const h=location.hash,p={"#en":"./","#fr":"fr.html"}[h];if(p)location.replace(p)}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monarcas desde 1066</title>
+<meta name="claude:search" content="Cronología vertical a escala de todos los monarcas de Inglaterra, Gran Bretaña y el Reino Unido, de Haroldo II a Carlos III, con los gobernantes disputados y los corregentes en una columna lateral. Cada reinado es un bloque coloreado según la casa real, con su nombre, fechas y parentesco con el monarca anterior; al lado figuran las leyes, batallas y deposiciones que movieron la corona. Toca un reinado para ver fechas, duración y cómo se ganó y se perdió el poder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141012);--ink:light-dark(#1b1416,#f3eeee);--mute:light-dark(#62585a,#b3a8aa);--red:light-dark(#a3141c,#6e0f15);--gold:light-dark(#a87604,#e5b53c);--line:light-dark(#e7e1e2,#30282a);--soft:light-dark(#f7f2f2,#1f191b);--ev:0px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sitebar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:10px max(4vw,16px);font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;border-bottom:1px solid rgba(128,128,128,.3)}
+.sitebar a{color:inherit;text-underline-offset:3px}
+.sitebar .langs{display:flex;gap:6px}
+.sitebar .langs>*{min-width:36px;padding:2px 8px;text-align:center;border:1px solid rgba(128,128,128,.4);border-radius:99px;text-decoration:none}
+.sitebar .langs [aria-current]{border-color:currentColor;border-width:2px;padding:1px 7px}
+</style>
+<nav class="sitebar" aria-label="Sitio"><a href="https://juanjuanvalencia-commits.github.io/">← Todas las cronologías</a><span class="langs" aria-label="Idioma"><a href="./" lang="en" hreflang="en">EN</a><b aria-current="true" lang="es">ES</b><a href="fr.html" lang="fr" hreflang="fr">FR</a></span></nav>
+
+<style>
+header{background:var(--red);color:#fff}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{max-width:68ch;margin:12px 0 0;font-size:17px}
+#find{font-size:clamp(19px,2.2vw,23px);font-weight:600;line-height:1.35}
+header .src{font-size:14px;opacity:.88}
+#ov{display:flex;height:34px;margin-top:22px;border-radius:4px;overflow:hidden;background:#fff;border:3px solid #fff;cursor:pointer}
+#ov i{display:block;height:100%;border-right:1px solid rgba(0,0,0,.18)}
+#ovx{position:relative;height:20px;font-size:13px;margin-top:4px;opacity:.9}#ovx span{position:absolute;transform:translateX(-50%)}#ovx span:first-child{transform:none}#ovx span:last-child{transform:translateX(-100%)}
+</style>
+<header class="band"><div class="in">
+<h1>Monarcas desde 1066</h1>
+<p id="find"></p>
+<p class="src">Fechas de reinado comprobadas en las listas de monarcas ingleses y británicos de Wikipedia*. Los parentescos, las categorías y las notas de los acontecimientos son un resumen de Claude a partir de conocimientos generales. La franja de abajo es todo el periodo; tócala para saltar.</p>
+<div id="ov" role="img" aria-label="Todos los reinados desde 1066 hasta hoy, coloreados según la casa real"></div>
+<div id="ovx"></div>
+</div></header>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.ctl>span{font-weight:700;min-width:8.5em}
+.chip{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,300px)}
+#keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:6px}
+#keys i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+</style>
+<section class="band" style="padding-bottom:12px"><div class="in">
+<div class="ctl" id="f-acc"><span>Llegó al poder por</span></div>
+<div class="ctl" id="f-end"><span>El reinado terminó por</span></div>
+<div class="ctl"><span>Buscar</span><input id="q" type="search" placeholder="Escribe un nombre y pulsa Intro" aria-label="Buscar un monarca"></div>
+<div id="keys"></div>
+</div></section>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px);padding-bottom:48px}
+@media(min-width:1000px){.wrap{grid-template-columns:minmax(0,1fr) 360px}}
+@media(min-width:760px){:root{--ev:190px}}
+#river{position:relative;overflow-x:clip}
+#river svg{position:absolute;inset:0;pointer-events:none}
+.ck{position:absolute;left:var(--ev);width:52px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.ck.c{border-top:2px solid var(--ink);font-family:Cinzel,Georgia,serif;font-size:18px;font-weight:700;color:var(--ink)}
+.ck.c::after{content:"";position:absolute;left:52px;width:2000px;border-top:1px dashed var(--line);top:-1px}
+.era{position:absolute;left:var(--ev);width:52px;font-size:13px;font-weight:700;color:var(--gold);border-top:2px solid var(--gold);padding-top:2px}
+.blk{position:absolute;left:calc(var(--ev) + 58px);width:40px;min-height:3px;border:0;padding:0;border-radius:2px;cursor:pointer;transition:opacity .2s}
+.blk.side{left:calc(var(--ev) + 102px);width:16px}
+.blk.k{background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.45) 4px 8px)}
+.blk.int{background:repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 10px);cursor:default}
+.lb{position:absolute;left:calc(var(--ev) + 138px);right:0;border:0;background:none;text-align:left;padding:2px 6px;border-radius:4px;cursor:pointer;line-height:1.25;transition:opacity .2s}
+.lb b{font-size:17px}
+.lb small{display:block;font-size:14px;color:var(--mute)}
+.lb.k b{font-style:italic;font-weight:600}
+.lb.int{cursor:default;color:var(--mute)}
+.lb:hover,.lb.sel{background:var(--soft)}
+.blk.sel{outline:3px solid var(--gold);outline-offset:1px;z-index:2}
+.dim{opacity:.18}
+.ev{position:absolute;left:0;width:calc(var(--ev) - 12px);text-align:right;font-size:14px;line-height:1.25;color:var(--mute);display:none}
+.ev b{color:var(--ink);font-weight:700}
+@media(min-width:760px){.ev{display:block}}
+</style>
+<div class="wrap">
+<div id="river" aria-label="Cronología de los reinados, del más antiguo arriba"></div>
+
+<style>
+#panel{background:var(--soft);border-top:4px solid var(--red);padding:20px;border-radius:0 0 6px 6px}
+@media(min-width:1000px){#panel{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}#x{display:none}}
+@media(max-width:999px){#panel{position:fixed;left:0;right:0;bottom:0;z-index:9;max-height:62vh;overflow:auto;border-radius:12px 12px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .25s}#panel.on{transform:none}}
+#x{float:right;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:99px;background:var(--bg);cursor:pointer}
+#p-n{font-size:clamp(28px,3.5vw,38px)}
+#p-m{margin:8px 0 14px}
+#panel dl{margin:0}
+#panel dt{font-weight:700;color:var(--mute);font-size:14px;margin-top:12px}
+#panel dd{margin:2px 0 0}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:0 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);margin-right:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px}
+</style>
+<aside id="panel" aria-live="polite">
+<button id="x" aria-label="Cerrar">✕</button>
+<h2 id="p-n" style="margin:0"></h2>
+<p id="p-m"></p>
+<dl>
+<dt>Parentesco con el predecesor</dt><dd id="p-r"></dd>
+<dt>Llegada al poder</dt><dd id="p-a"></dd>
+<dt>Fin del reinado</dt><dd id="p-e"></dd>
+</dl>
+</aside>
+</div>
+
+<style>
+#stats{background:var(--soft)}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px 40px}
+.big{font-family:Cinzel,Georgia,serif;font-size:clamp(40px,5vw,58px);font-weight:700;line-height:1;color:var(--red)}
+:root[data-theme=dark] .big{color:#ff6b6b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#ff6b6b}}
+.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.br i{display:block;height:16px;background:var(--ink);border-radius:2px}
+.br i.hi{background:var(--red)}
+.br em{font-style:normal;font-weight:700;text-align:right}
+</style>
+<section class="band" id="stats"><div class="in">
+<h2>Cómo pasó de verdad la corona</h2>
+<p style="margin-top:0;color:var(--mute)"><span id="succ-n"></span> Las categorías son la lectura que hace Claude de cada caso, así que los recuentos son una hipótesis: mover un caso dudoso (Juan frente a Arturo, Enrique II por tratado) los cambia.</p>
+<div class="g3">
+<div><div class="big" id="s1"></div><p id="s1t" style="margin:6px 0 12px"></p><div id="b-rel"></div></div>
+<div><div class="big" id="s2"></div><p id="s2t" style="margin:6px 0 12px"></p><div id="b-acc"></div></div>
+<div><div class="big" id="s3"></div><p id="s3t" style="margin:6px 0 12px"></p><div id="b-end"></div></div>
+</div>
+</div></section>
+
+<style>
+#notes p{max-width:75ch}
+#notes h3{font-size:20px;margin:22px 0 6px}
+#evl{columns:2 300px;padding-left:18px}
+#evl li{margin-bottom:4px;break-inside:avoid}
+</style>
+<section class="band" id="notes"><div class="in">
+<h2>Qué cuenta y qué deja fuera</h2>
+<h3>Reinos</h3>
+<p>Inglaterra hasta 1707, con el mismo monarca que Escocia desde 1603; Gran Bretaña desde el 1 de mayo de 1707; el Reino Unido desde el 1 de enero de 1801. No se incluyen los reyes ingleses anteriores a 1066 ni los monarcas escoceses anteriores a 1603; sí Haroldo II, que reinó de enero a octubre de 1066. Oliver y Richard Cromwell fueron lores protectores, no monarcas, así que 1649-1660 es un hueco rayado.</p>
+<h3>Columna lateral</h3>
+<p>Rivales y corregentes que coinciden con un reinado principal. Disputados (rayados, no contados): Matilde, Luis de Francia y Juana Grey. Correyes (sólidos, no contados): Enrique el Joven, coronado en vida de su padre, y Felipe de España, rey por su matrimonio con María I. María II, monarca conjunta con Guillermo III, es sólida y se cuenta.</p>
+<h3>Acontecimientos junto al río</h3>
+<ul id="evl"></ul>
+<h3>Fuentes y hasta qué punto fiarse</h3>
+<p>Fechas de reinado: Wikipedia*, «List of English monarchs» y «List of British monarchs» [*editada colectivamente; sus fechas siguen las listas de reinados habituales, y las dos listas coincidieron en todos los reinados comprobados]. El reinado de Jacobo II termina el 23 de diciembre de 1688, cuando huyó a Francia. Las fechas de los acontecimientos, los parentescos y las notas sobre cómo cada monarca ganó y perdió el poder son un resumen de Claude a partir de conocimientos generales, no comprobado en una sola fuente; donde los historiadores aún discuten (la muerte de Guillermo II, Juan frente a Arturo, los príncipes de la Torre), la nota lo dice.</p>
+</div></section>
+
+<script>
+{
+const H={norm:['Normandía','#8a5a2c'],blois:['Blois','#77706a'],anj:['Plantagenet','#a3141c'],cap:['Capeto','#2b5fb8'],lan:['Lancaster','#d2453f'],york:['York','#bfb397'],tud:['Tudor','#3d3b8e'],grey:['Grey','#8d8d8d'],hab:['Habsburgo','#3a3a3a'],stu:['Estuardo','#1f5aa6'],ora:['Orange','#e0731a'],han:['Hannover','#c79a12'],sax:['Sajonia-Coburgo-Gotha','#3f7f8f'],win:['Windsor','#7a2f55'],god:['Godwin','#4f6b3a']};
+const A={inh:'Herencia',byp:'Saltándose a un pretendiente más cercano',force:'Fuerza o conquista',parl:'Parlamento, ley o tratado'};
+const E={nat:'Muerte en el trono',kill:'Muerte violenta',exec:'Ejecución',dep:'Deposición o expulsión',abd:'Abdicación',live:'Sigue reinando'};
+const R={child:'Hijo o hija',grand:'Nieto o nieta',sib:'Hermano o hermana',neph:'Sobrino o sobrina',uncle:'Tío',cous:'Primo o prima',none:'Ninguno'};
+const T=true;
+// name, house, spans ([from,to,house override]), acc, acc note, end, end note, tree, relation key, relation text, flags (k=contested, c=co-ruler, s=side column, h=one reign split only by a change of house name)
+const M=[
+['Haroldo II','god',[['1066-01-06','1066-10-14']],'byp','Elegido por el Witan por delante de Edgar Ætheling, el heredero más cercano por sangre; coronado el 6 de enero, el día después de la muerte de Eduardo el Confesor.','kill','Muerto en Hastings.','No era del linaje real; cuñado de Eduardo el Confesor.','none','Cuñado de Eduardo el Confesor.'],
+['Guillermo I','norm',[['1066-12-25','1087-09-09']],'force','Conquistó Inglaterra tras Hastings (14 de octubre de 1066); coronado en Westminster el día de Navidad.','nat','Murió en Ruan de una herida sufrida en campaña en Mantes.',T,'none','Sin parentesco con Haroldo II; reclamó la corona como primo lejano de Eduardo el Confesor.'],
+['Guillermo II','norm',[['1087-09-26','1100-08-02']],'byp','Designado por su padre por delante del hijo mayor, Roberto, que recibió Normandía.','kill','Muerto de un flechazo mientras cazaba en el New Forest. Aún se discute si fue accidente o asesinato.','Hijo de Guillermo I; esa rama no se abre.','child','Hijo de Guillermo I.'],
+['Enrique I','norm',[['1100-08-05','1135-12-01']],'byp','Se apoderó del tesoro en Winchester y fue coronado en tres días, adelantándose a su hermano Roberto.','nat','Murió en Normandía.',T,'sib','Hermano de Guillermo II.'],
+['Esteban','blois',[['1135-12-22','1154-10-25']],'byp','Tomó la corona pese a los juramentos prestados a Matilde.','nat','Murió en el trono. El Tratado de Wallingford (1153) ya había hecho a Enrique su heredero.','Sube por el árbol: Guillermo I y luego Adela de Normandía.','neph','Sobrino de Enrique I (hijo de su hermana Adela).'],
+['Matilde','norm',[['1141-04-07','1141-11-01']],'force','Heredera por los juramentos de su padre. Tras la captura de Esteban en Lincoln se tituló Señora de los Ingleses.','dep','Nunca fue coronada. Expulsada de Londres; perdió su posición cuando Esteban fue canjeado.',T,'child','Hija de Enrique I.','ks'],
+['Enrique II','anj',[['1154-12-19','1189-07-06']],'parl','El Tratado de Wallingford (1153) puso fin a la guerra civil y lo hizo heredero de Esteban.','nat','Murió en Chinon tras ser derrotado por su hijo Ricardo, aliado con Felipe II de Francia.',T,'cous','Nieto de Enrique I; sobrino segundo de Esteban.'],
+['Enrique el Joven','anj',[['1170-06-14','1183-06-11']],'inh','Coronado por su padre como correy; sin poder propio.','nat','Murió de disentería durante una revuelta contra su padre.',T,'child','Hijo de Enrique II.','cs'],
+['Ricardo I','anj',[['1189-09-03','1199-04-06']],'inh','Hijo mayor superviviente.','kill','Murió de una herida de ballesta en el asedio de Châlus.',T,'child','Hijo de Enrique II.'],
+['Juan','anj',[['1199-05-27','1216-10-19']],'byp','Preferido a su sobrino Arturo de Bretaña, hijo de un hermano mayor, cuando la regla de sucesión aún no estaba fijada.','nat','Murió de disentería durante la primera guerra de los barones.',T,'sib','Hermano de Ricardo I.'],
+['Luis','cap',[['1216-06-02','1217-09-20']],'force','Llamado por los barones rebeldes; proclamado en Londres, nunca coronado.','dep','Se retiró tras la derrota de Lincoln y el Tratado de Lambeth (1217).','No era descendiente. Su esposa, Blanca de Castilla, era nieta de Enrique II.','none','Pretendiente rival; esposo de la sobrina de Juan.','ks'],
+['Enrique III','anj',[['1216-10-28','1272-11-16']],'inh','Coronado a los nueve años; al principio gobernó mediante regentes.','nat','Murió en el trono.',T,'child','Hijo de Juan.'],
+['Eduardo I','anj',[['1272-11-20','1307-07-07']],'inh','Hijo mayor.','nat','Murió en campaña contra Escocia.',T,'child','Hijo de Enrique III.'],
+['Eduardo II','anj',[['1307-07-08','1327-01-20']],'inh','Hijo mayor superviviente.','dep','Obligado a abdicar por Isabel y Mortimer; probablemente asesinado en el castillo de Berkeley en septiembre de 1327.',T,'child','Hijo de Eduardo I.'],
+['Eduardo III','anj',[['1327-01-25','1377-06-21']],'inh','Era el heredero, pero llegó a rey por la deposición de su padre; tomó el poder él mismo en 1330.','nat','Murió en el trono.',T,'child','Hijo de Eduardo II.'],
+['Ricardo II','anj',[['1377-06-22','1399-09-29']],'inh','Su padre, el Príncipe Negro, había muerto antes.','dep','Depuesto por Enrique Bolingbroke; murió en Pontefract en 1400, probablemente de hambre.',T,'grand','Nieto de Eduardo III.'],
+['Enrique IV','lan',[['1399-09-30','1413-03-20']],'force','Volvió del exilio con un ejército y reclamó el trono ante el Parlamento.','nat','Murió en el trono.',T,'cous','Primo hermano de Ricardo II.'],
+['Enrique V','lan',[['1413-03-21','1422-08-31']],'inh','Hijo mayor.','nat','Murió en campaña en Francia, probablemente de disentería.',T,'child','Hijo de Enrique IV.'],
+['Enrique VI','lan',[['1422-09-01','1461-03-04'],['1470-10-03','1471-04-11']],'inh','Rey a los nueve meses de edad.','dep','Depuesto en 1461, restaurado en 1470 y depuesto de nuevo en 1471; murió en la Torre, casi con certeza asesinado.',T,'child','Hijo de Enrique V.'],
+['Eduardo IV','york',[['1461-03-04','1470-10-03'],['1471-04-11','1483-04-09']],'force','Tomó la corona por las armas en 1461 (Towton) y de nuevo en 1471.','nat','Murió en el trono.',T,'cous','Primo lejano de Enrique VI; ambos descienden de Eduardo III.'],
+['Eduardo V','york',[['1483-04-09','1483-06-25']],'inh','A los doce años; nunca coronado.','dep','Declarado ilegítimo y apartado por su tío; desapareció en la Torre. Aún se discute quién lo mató, si es que alguien lo hizo.',T,'child','Hijo de Eduardo IV.'],
+['Ricardo III','york',[['1483-06-26','1485-08-22']],'byp','Tomó la corona después de que sus sobrinos fueran declarados ilegítimos; confirmado por el Titulus Regius (1484).','kill','Muerto en Bosworth.',T,'uncle','Tío de Eduardo V.'],
+['Enrique VII','tud',[['1485-08-22','1509-04-21']],'force','Venció en Bosworth con un débil derecho Beaufort y luego se casó con Isabel de York.','nat','Murió en el trono.','Esposo de Isabel de York. Su propio linaje: abre John Beaufort, I conde de Somerset; luego John Beaufort, duque de Somerset; luego Margarita Beaufort.','cous','Primo lejano de Ricardo III, a través de Juan de Gante.'],
+['Enrique VIII','tud',[['1509-04-22','1547-01-28']],'inh','Hijo mayor superviviente.','nat','Murió en el trono.',T,'child','Hijo de Enrique VII.'],
+['Eduardo VI','tud',[['1547-01-28','1553-07-06']],'inh','Hijo único; a los nueve años.','nat','Murió a los quince años.',T,'child','Hijo de Enrique VIII.'],
+['Juana Grey','grey',[['1553-07-10','1553-07-19']],'byp','Designada en el «devise» de Eduardo VI, contra la Ley de Sucesión de 1543.','dep','Depuesta a los nueve días; ejecutada en febrero de 1554.','Abre María Tudor (hermana de Enrique VIII) y luego Frances Brandon.','cous','Sobrina segunda de Eduardo VI.','ks'],
+['María I','tud',[['1553-07-19','1558-11-17']],'parl','Heredera según la Ley de Sucesión de 1543; se impuso reuniendo apoyos en East Anglia.','nat','Murió en el trono.',T,'sib','Media hermana de Eduardo VI.'],
+['Felipe','hab',[['1554-07-25','1558-11-17']],'parl','Rey por su matrimonio con María I; una ley del Parlamento limitó sus poderes.','nat','Su título terminó con la muerte de María.','Desciende de Juan de Gante a través de Catalina de Lancaster; esa rama no se abre.','none','Esposo de María I.','cs'],
+['Isabel I','tud',[['1558-11-17','1603-03-24']],'parl','Heredera según la Ley de Sucesión de 1543.','nat','Murió en el trono.',T,'sib','Media hermana de María I.'],
+['Jacobo I','stu',[['1603-03-24','1625-03-27']],'inh','Heredero por sangre a través de Margarita Tudor, contra el testamento de Enrique VIII. Ya era Jacobo VI de Escocia.','nat','Murió en el trono.',T,'cous','Sobrino tercero de Isabel I.'],
+['Carlos I','stu',[['1625-03-27','1649-01-30']],'inh','Hijo mayor superviviente.','exec','Juzgado por un tribunal creado por el Parlamento Rabadilla y decapitado en Whitehall.',T,'child','Hijo de Jacobo I.'],
+['Carlos II','stu',[['1660-05-29','1685-02-06']],'parl','Restaurado por el Parlamento de la Convención; su reinado se fechó oficialmente desde 1649.','nat','Murió en el trono.',T,'child','Hijo de Carlos I.'],
+['Jacobo II','stu',[['1685-02-06','1688-12-23']],'inh','Carlos II no dejó hijos legítimos.','dep','Huyó ante la invasión de Guillermo; el Parlamento consideró la huida una abdicación.',T,'sib','Hermano de Carlos II.'],
+['Guillermo III','ora',[['1689-02-13','1702-03-08']],'parl','Invadió en 1688; el Parlamento de la Convención le ofreció la corona junto con María.','nat','Murió en el trono.','Abre María, princesa real, bajo Carlos I.','neph','Sobrino y yerno de Jacobo II.'],
+['María II','stu',[['1689-02-13','1694-12-28']],'parl','Monarca conjunta con su marido, antepuesta a su medio hermano Jacobo, aún bebé.','nat','Murió de viruela.','Abre Jacobo II.','child','Hija de Jacobo II.','s'],
+['Ana','stu',[['1702-03-08','1714-08-01']],'parl','Sucedió según la Declaración de Derechos; primera monarca de Gran Bretaña desde 1707.','nat','Murió en el trono; ninguno de sus hijos le sobrevivió.','Abre Jacobo II.','cous','Prima hermana y cuñada de Guillermo III.'],
+['Jorge I','han',[['1714-08-01','1727-06-11']],'parl','El Acta de Establecimiento (1701) pasó por alto a parientes católicos más cercanos por sangre.','nat','Murió en el trono.',T,'cous','Primo segundo de Ana.'],
+['Jorge II','han',[['1727-06-11','1760-10-25']],'inh','Hijo único.','nat','Murió en el trono.',T,'child','Hijo de Jorge I.'],
+['Jorge III','han',[['1760-10-25','1820-01-29']],'inh','Su padre, Federico, había muerto antes.','nat','Murió en el trono; su hijo gobernó como regente desde 1811.',T,'grand','Nieto de Jorge II.'],
+['Jorge IV','han',[['1820-01-29','1830-06-26']],'inh','Hijo mayor.','nat','Murió en el trono.',T,'child','Hijo de Jorge III.'],
+['Guillermo IV','han',[['1830-06-26','1837-06-20']],'inh','La única hija legítima de Jorge IV había muerto en 1817.','nat','Murió en el trono.',T,'sib','Hermano de Jorge IV.'],
+['Victoria','han',[['1837-06-20','1901-01-22']],'inh','Sus tíos no dejaron hijos legítimos supervivientes. Hannover pasó a Ernesto Augusto.','nat','Murió en el trono.',T,'neph','Sobrina de Guillermo IV.'],
+['Eduardo VII','sax',[['1901-01-22','1910-05-06']],'inh','Hijo mayor.','nat','Murió en el trono.',T,'child','Hijo de Victoria.'],
+['Jorge V','win',[['1910-05-06','1917-07-17','sax'],['1917-07-17','1936-01-20']],'inh','Hijo mayor superviviente. Cambió el nombre de la casa de Sajonia-Coburgo-Gotha a Windsor el 17 de julio de 1917.','nat','Murió en el trono.',T,'child','Hijo de Eduardo VII.','h'],
+['Eduardo VIII','win',[['1936-01-20','1936-12-11']],'inh','Hijo mayor; nunca coronado.','abd','Abdicó para casarse con Wallis Simpson; hecho efectivo por una ley del Parlamento.',T,'child','Hijo de Jorge V.'],
+['Jorge VI','win',[['1936-12-11','1952-02-06']],'inh','Rey por la abdicación de su hermano.','nat','Murió en el trono.',T,'sib','Hermano de Eduardo VIII.'],
+['Isabel II','win',[['1952-02-06','2022-09-08']],'inh','Hija mayor.','nat','Murió en el trono.',T,'child','Hija de Jorge VI.'],
+['Carlos III','win',[['2022-09-08',null]],'inh','Hijo mayor.','live','Sigue reinando.',T,'child','Hijo de Isabel II.']
+].map(r=>({n:r[0],h:r[1],s:r[2],a:r[3],an:r[4],e:r[5],en:r[6],t:r[7],r:r[8],rn:r[9],k:(r[10]||'').includes('k'),co:(r[10]||'').includes('c'),hc:(r[10]||'').includes('h'),side:(r[10]||'').includes('s')}));
+
+const EV=[
+['1066','Hastings','Guillermo derrota a Haroldo II'],
+['1087','Inglaterra y Normandía se separan','por el testamento de Guillermo I'],
+['1153','Tratado de Wallingford','fin de la guerra civil'],
+['1215','Carta Magna','el rey sometido a la ley'],
+['1265','Parlamento de Montfort','las ciudades, llamadas al Parlamento'],
+['1327','Eduardo II, depuesto','primera deposición'],
+['1399','Ricardo II, depuesto','Lancaster toma la corona'],
+['1461','Towton','York toma la corona'],
+['1484','Titulus Regius','una ley excluye a los hijos de Eduardo IV'],
+['1485','Bosworth','los Tudor toman la corona'],
+['1534','Acta de Supremacía','el rey encabeza la Iglesia'],
+['1543','Tercera Ley de Sucesión','María e Isabel vuelven a la línea sucesoria'],
+['1603','Unión de las Coronas','un solo rey para Inglaterra y Escocia'],
+['1649','Ejecución de Carlos I','abolición de la monarquía'],
+['1660','Restauración','el Parlamento de la Convención llama a Carlos II'],
+['1689','Declaración de Derechos','la corona, en los términos del Parlamento'],
+['1701','Acta de Establecimiento','se fija la línea protestante de Hannover'],
+['1707','Actas de Unión','Gran Bretaña'],
+['1772','Ley de Matrimonios Reales','el monarca puede vetar bodas reales'],
+['1801','Unión con Irlanda','Reino Unido'],
+['1811','Ley de Regencia','el príncipe de Gales gobierna por Jorge III'],
+['1832','Ley de Reforma','el poder pasa a los Comunes'],
+['1917','Casa de Windsor','se abandonan los nombres alemanes'],
+['1936','Ley de Abdicación','Eduardo VIII se va por ley'],
+['2013','Ley de Sucesión a la Corona','hereda el primogénito, sea hombre o mujer']
+];
+
+const PX=5,TOP=14;
+const now=new Date();
+const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const cum=[0,31,59,90,120,151,181,212,243,273,304,334];
+const fy=d=>{const[y,m,dd]=d.split('-').map(Number);return y+(cum[m-1]+dd-1)/365.25};
+const Y0=1066,Y1=fy(today);
+const Y=y=>TOP+(y-Y0)*PX;
+const utc=d=>{const[y,m,dd]=d.split('-').map(Number);return Date.UTC(y,m-1,dd)};
+const days=m=>m.s.reduce((t,[a,b])=>t+(utc(b||today)-utc(a))/864e5,0);
+const fmt=d=>{const y=Math.floor(d/365.2425),mo=Math.floor((d-y*365.2425)/30.44);if(!y&&!mo)return Math.round(d)+' días';return[y?y+(y==1?' año':' años'):'',mo?mo+(mo==1?' mes':' meses'):''].filter(Boolean).join(' ')};
+const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fd=d=>{const[y,m,dd]=d.split('-').map(Number);return dd+' de '+MN[m-1]+' de '+y};
+const yr=([a,b])=>a.slice(0,4)+'–'+(b?b.slice(0,4):'');
+const spans=m=>m.hc?[[m.s[0][0],m.s[m.s.length-1][1]]]:m.s;
+const st={a:'all',e:'all',sel:-1};
+const ok=m=>(st.a=='all'||m.a==st.a)&&(st.e=='all'||m.e==st.e);
+
+/* header */
+const core=M.filter(m=>!m.k&&!m.co),succ=core.slice(1);
+const nChild=succ.filter(m=>m.r=='child').length;
+const nGrand=succ.filter(m=>m.r=='grand').length,nUncle=succ.filter(m=>m.r=='uncle').length,cnt=(n,one,many)=>n==1?one:({2:'dos',3:'tres',4:'cuatro'}[n]||n)+' '+many;
+document.getElementById('find').textContent=`La corona pasó de padre o madre a hijo o hija en ${nChild} de ${succ.length} sucesiones desde 1066. El resto fue a hermanos, primos, sobrinos y sobrinas, ${cnt(nGrand,'un nieto','nietos')}, ${cnt(nUncle,'un tío','tíos')}, o a quien ganó la guerra o la votación.`;
+document.getElementById('succ-n').textContent=`En las ${succ.length} sucesiones de ${succ[0].n} a ${succ[succ.length-1].n}; sin contar gobernantes disputados ni corregentes.`;
+const ov=document.getElementById('ov');
+ov.innerHTML=M.filter(m=>!m.side).flatMap(m=>m.s.map(s=>[s[0],s[1],s[2]||m.h])).concat([['1649-01-30','1660-05-29','']]).sort((a,b)=>a[0]<b[0]?-1:1).filter((s,i,a)=>!a.slice(0,i).some(p=>p[0]<=s[0]&&(p[1]||today)>=(s[1]||today))).map(([a,b,h])=>`<i style="width:${(fy(b||today)-fy(a))/(Y1-Y0)*100}%;background:${h?H[h][1]:'transparent'}"></i>`).join('');
+document.getElementById('ovx').innerHTML=[[1066,'1066'],[1300,'1300'],[1500,'1500'],[1700,'1700'],[1900,'1900'],[Y1,'hoy']].map(([y,l])=>`<span style="left:${(y-Y0)/(Y1-Y0)*100}%">${l}</span>`).join('');
+ov.addEventListener('click',ev=>{const r=ov.getBoundingClientRect();const y=Y0+(ev.clientX-r.left)/r.width*(Y1-Y0);const rv=document.getElementById('river');window.scrollTo({top:rv.getBoundingClientRect().top+scrollY+Y(y)-80,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+
+document.getElementById('keys').innerHTML=Object.values(H).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')+'<span><i style="background:repeating-linear-gradient(45deg,#999 0 3px,transparent 3px 6px)"></i>Disputado</span>';
+
+/* river */
+const river=document.getElementById('river');
+const H1=Y(Y1)+60;
+river.style.height=H1+'px';
+let html='<svg id="lines"></svg>';
+for(let y=1070;y<Y1;y+=10){if(y%100)html+=`<div class="ck" style="top:${Y(y)}px">${y%50?'':y}</div>`}
+for(let y=1100;y<Y1;y+=100)html+=`<div class="ck c" style="top:${Y(y)}px">${y}</div>`;
+html+=EV.map(([y,t,d],i)=>`<div class="ev" data-e="${i}" style="top:${Y(+y)}px"><b>${y} ${t}</b><br>${d}</div>`).join('');
+const items=[];
+M.forEach((m,i)=>m.s.forEach((s,j)=>{const top=Y(fy(s[0])),h=Math.max(3,Y(fy(s[1]||today))-top);
+ html+=`<button class="blk${m.side?' side':''}${m.k?' k':''}" data-i="${i}" style="top:${top}px;height:${h}px;background-color:${H[s[2]||m.h][1]}" aria-label="${m.n}, ${yr(s)}"></button>`;
+ if(!(m.hc&&j))items.push({i,j,top,h:m.hc?Y(fy(m.s[m.s.length-1][1]||today))-top:h,side:m.side});
+}));
+const it0=Y(fy('1649-01-30')),it1=Y(fy('1660-05-29'));
+html+=`<div class="blk int" style="top:${it0}px;height:${it1-it0}px"></div>`;
+items.push({int:1,top:it0,h:it1-it0});
+items.sort((a,b)=>a.top-b.top||(a.side?1:0)-(b.side?1:0));
+html+=items.map((o,n)=>{if(o.int)return `<div class="lb int" data-n="${n}"><b>Commonwealth y Protectorado</b><small>1649-1660 · sin monarca</small></div>`;
+ const m=M[o.i],s=m.s[o.j];
+ const sub=o.j?(m.n=='Enrique VI'?'Restaurado':'De vuelta en el trono')+' '+yr(s):`${spans(m).map(yr).join(', ')} · ${fmt(days(m))}${m.k?' · disputado':m.co?' · correy':m.side?' · monarca conjunta':''}<br>${m.rn.replace(/\.$/,'')}`;
+ return `<button class="lb${m.k?' k':''}" data-i="${o.i}" data-n="${n}"><b>${o.j?m.n:m.n}</b><small>${sub}</small></button>`}).join('');
+river.innerHTML=html;
+const lbs=[...river.querySelectorAll('.lb')];
+const evs=[...river.querySelectorAll('.ev')];
+const svg=document.getElementById('lines');
+
+function layout(){
+ let last=-1e9;
+ lbs.forEach(l=>{const o=items[l.dataset.n];const want=o.top-3;const y=Math.max(want,last+3);l.style.top=y+'px';last=y+l.offsetHeight});
+ let le=-1e9;
+ evs.forEach(e=>{const want=+e.style.top.replace('px','')||0;const base=Y(+EV[e.dataset.e][0])-3;const y=Math.max(base,le+6);e.style.top=y+'px';le=y+e.offsetHeight});
+ const W=river.clientWidth;svg.setAttribute('width',W);svg.setAttribute('height',H1);svg.setAttribute('viewBox',`0 0 ${W} ${H1}`);
+ const lx=lbs[0]?lbs[0].offsetLeft:0;
+ const blkL=river.querySelector('.blk:not(.side)').offsetLeft;
+ svg.innerHTML=lbs.map(l=>{const o=items[l.dataset.n];const x1=o.int?blkL+40:(o.side?blkL+60:blkL+40);const y1=o.top+Math.min(o.h/2,8);const y2=l.offsetTop+12;return `<path d="M${x1} ${y1} L${lx-6} ${y2} L${lx} ${y2}" fill="none" stroke="var(--mute)" stroke-width="1" opacity=".55"/>`}).join('')+
+ evs.map(e=>{const y=Y(+EV[e.dataset.e][0]);const ye=e.offsetTop+10;const x0=e.offsetLeft+e.offsetWidth+3;return e.offsetWidth?`<path d="M${x0} ${ye} L${blkL-8} ${y}" fill="none" stroke="var(--gold)" stroke-width="1.5"/><circle cx="${blkL-8}" cy="${y}" r="3" fill="var(--gold)"/>`:''}).join('');
+}
+const ro=new ResizeObserver(()=>layout());ro.observe(river);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(layout);
+
+/* filters */
+const mkChips=(id,obj,key)=>{const el=document.getElementById(id);el.insertAdjacentHTML('beforeend',[['all','Todos'],...Object.entries(obj)].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${k=='all'}">${l}</button>`).join(''));el.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;st[key]=b.dataset.k;el.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c==b));paint()})};
+mkChips('f-acc',A,'a');mkChips('f-end',E,'e');
+function paint(){river.querySelectorAll('[data-i]').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('dim',!ok(M[i]));b.classList.toggle('sel',i==st.sel)})}
+
+/* panel */
+const panel=document.getElementById('panel');
+function show(i,open){
+ st.sel=i;const m=M[i];
+ document.getElementById('p-n').textContent=m.n;
+ document.getElementById('p-m').innerHTML=(m.hc?`<i class="sw" style="background:${H[m.s[0][2]][1]}"></i>Casa de ${H[m.s[0][2]][0]}, luego <i class="sw" style="background:${H[m.h][1]}"></i>${H[m.h][0]} desde el ${fd(m.s[1][0])}<br>`:`<i class="sw" style="background:${H[m.h][1]}"></i>Casa de ${H[m.h][0]}${m.k?' · disputado':m.co?' · correy':''}<br>`)+spans(m).map(([a,b])=>fd(a)+' al '+(b?fd(b):'hoy')).join(';<br>')+`<br><b>${fmt(days(m))}</b> en el trono`;
+ document.getElementById('p-r').textContent=m.rn;
+ document.getElementById('p-a').innerHTML=`<span class="tag">${A[m.a]}</span>`+m.an;
+ document.getElementById('p-e').innerHTML=`<span class="tag">${E[m.e]}</span>`+m.en;
+ if(open)panel.classList.add('on');
+ paint();
+}
+river.addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(b)show(+b.dataset.i,true)});
+document.getElementById('x').addEventListener('click',()=>panel.classList.remove('on'));
+document.getElementById('q').addEventListener('keydown',ev=>{if(ev.key!='Enter')return;const q=ev.target.value.trim().toLowerCase();if(!q)return;const i=M.findIndex(m=>m.n.toLowerCase().includes(q));if(i<0)return;show(i,true);const l=river.querySelector(`.lb[data-i="${i}"]`);l.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});l.focus({preventScroll:true})});
+
+/* stats */
+const bars=(obj,key,hi,set)=>{const c=Object.keys(obj).map(k=>[k,set.filter(m=>m[key]==k).length]).filter(x=>x[1]);const mx=Math.max(...c.map(x=>x[1]));return c.map(([k,n])=>`<div class="br"><span>${obj[k]}</span><i class="${hi.includes(k)?'hi':''}" style="width:${n/mx*100}%"></i><em>${n}</em></div>`).join('')};
+document.getElementById('b-rel').innerHTML=bars(R,'r',['sib','neph','uncle','cous'],succ);
+document.getElementById('b-acc').innerHTML=bars(A,'a',['byp','force','parl'],core);
+document.getElementById('b-end').innerHTML=bars(E,'e',['kill','exec','dep'],core);
+document.getElementById('s1').textContent=nChild+' de '+succ.length;
+document.getElementById('s1t').textContent='sucesiones pasaron de padre o madre a hijo o hija.';
+const notInh=core.filter(m=>m.a!='inh').length,forced=core.filter(m=>['kill','exec','dep'].includes(m.e)).length;
+document.getElementById('s2').textContent=notInh+' de '+core.length;
+document.getElementById('s2t').textContent='monarcas tomaron la corona por la fuerza, saltándose a un heredero más cercano o por el Parlamento, una ley o un tratado.';
+document.getElementById('s3').textContent=forced+' de '+core.length;
+document.getElementById('s3t').textContent='la perdieron, o perdieron la vida, por deposición, ejecución o muerte violenta.';
+document.getElementById('evl').innerHTML=EV.map(([y,t,d])=>`<li><b>${y}</b> ${t}: ${d}</li>`).join('');
+
+if(matchMedia('(min-width:1000px)').matches)show(M.findIndex(m=>m.n=='Enrique II'),false);
+}
+</script>
+</body>
+</html>
